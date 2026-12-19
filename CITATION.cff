@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Proofs of Lemmas 14, 15, 17, 18 and 19 of \"When does maximum block efficiency minimize target calls?\""
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+doi: "10.5281/zenodo.25404998"
+date-released: "2026-12-18"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  Supplement to "When does maximum block efficiency minimize target calls?". It proves the five lemmas of
+  Section 6 of the paper, which give the upper bound R_{2,2} <= 32/(10 + 2 sqrt 2 - 2/e) on the loss ratio
+  of efficiency-optimal verification for two drafts of length two.
+keywords:
+  - speculative decoding
+  - multi-draft verification
+  - block efficiency
+license: CC-BY-4.0

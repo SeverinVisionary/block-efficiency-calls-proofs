@@ -1,0 +1,145 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}\usepackage{amsmath,amssymb,amsthm,mathtools,tikz}\usepackage{graphicx,caption}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\providecommand{\sqsubsetneq}{\mathrel{\sqsubset\kern-0.6em\raise-0.25ex\hbox{$\scriptstyle\neq$}}}\providecommand{\coloneqq}{\mathrel{:=}}
+\title{Proofs of Lemmas 14, 15, 17, 18 and 19 of ``When does maximum block efficiency minimize target calls?''}
+\author{Hanyu Yang}\date{}
+\begin{document}\maketitle
+
+This supplement holds the proofs of five lemmas from Section 6 of the paper named in the title, version 1 of December 2026.
+How AI tools were used in this work, these proofs included, is described in the disclosure section of the paper.
+Theorem, lemma, example and equation numbers follow the paper, and the setup of its Section 6 is repeated so that each statement can be read next to its proof.
+Notation is that of Sections 2 to 5 of the paper.
+
+\setcounter{theorem}{13}\setcounter{equation}{11}
+
+
+Proposition~13 reduces the upper bound to a bound on $\theta_{2,2}$. The base argument of Theorem~4 is unavailable for it, because the first-level masses of an efficiency-optimal budget need not form a base. Take $K=\gamma=2$, root rows $p=(9/20,1/4,3/10)$ and $q=(11/40,1/25,137/200)$, deterministic target children $02,12,21$ and conditional draft match probabilities $(3/5,0,1/8)$. The first-level rank is the minimum of $f(q(S))+p(V\setminus S)$ over sets $S$ of tokens. The gap between the first-level rank and the largest first-level mass of an efficiency-optimal budget is
+\begin{equation}\label{ex:base}
+ 2071/2500-1019/1250=33/2500 .
+\end{equation}
+
+Tight antichains through the nodes where mass is missing take the place of the base. Levels are counted from the current prefix, so a first-level node $a$ is a token and its children $ab$ form the second level. Write $\mu^g_u=g(u)p(u)$ for the mass that single-draft block verification accepts. An antichain $T$ is tight if $\mu(T) = f(q(T))$. Its slice $T[a]$ on the branch of a first-level node $a$ is $\emptyset$, $\{a\}$, or a nonempty set of children of $a$. The join $T \vee T'$ and the meet $T \wedge T'$ are defined branch by branch. A branch where either slice is $\{a\}$ has $(T \vee T')[a] = \{a\}$, and $(T \wedge T')[a]$ is the other slice. Every other branch has $(T \vee T')[a] = T[a] \cup T'[a]$ and $(T \wedge T')[a] = T[a] \cap T'[a]$.
+
+\begin{lemma}\label{lem:P}
+Let $D \in \mathcal{P}_2(x)$ and let $T = A \sqcup U$ be an antichain with $u = q(T)$ and slack $\sigma = f(u) - \mu(T) \ge 0$. Any numbers $z_w$, $w \in U$, with $z_w \le \min(p(w), q(w))$ satisfy
+\[
+\sum_{w \in U} (z_w - \mu_w) \le L(u) + \sigma,
+\]
+where
+\begin{equation}\label{eq:Lfun}
+L(u) = \min\!\left((1 - u)^2,\, \frac{((2u - 1)_+)^2}{4}\right) \le \frac{1}{16}.
+\end{equation}
+\end{lemma}
+
+\begin{lemma}\label{lem:Q}
+Every efficiency-optimal budget for $K=\gamma=2$ has first-level deficit
+\[
+\mathrm{def}_1
+=\sum_{|a|=1}\bigl(\min(p(a),q(a))-\mu_a\bigr)_+
+\leq\frac1{16}.
+\]
+\end{lemma}
+
+\begin{example}\label{ex:6}
+Let $K=\gamma=2$ with tokens $0,1,2$ and $0<\varepsilon<1$. The target is $(\tfrac14,\tfrac34,0)$ and the draft is $(\tfrac14,\tfrac12,\tfrac14)$ at the root. The target is $(1-\varepsilon,\varepsilon,0)$ after $0$, and the draft emits $0$ there. Both models emit $0$ after $1$. The caps of the other antichains follow from the cap of $\{0,1\}$, the chains $\mu_{00}\le(1-\varepsilon)\mu_0$ and $\mu_{10}\le\mu_1$, and $q(01)=0$. The efficiency objective therefore gives $\mu_1$ weight $2$ and gives $\mu_0$ weight $2-\varepsilon$. The antichain $\{0,1\}$ has cap $f(\tfrac34)=\tfrac{15}{16}$, and $\mu_1\le\tfrac34$. Every efficiency optimum has $\mu_1=\tfrac34$ and $\mu_0=\tfrac3{16}$, below $\min(p(0),q(0))=\tfrac14$. Its first-level deficit is $\tfrac1{16}$. Node $00$ has $D(00)\le D(0)=\tfrac34$ against $g(00)=1$, a further deficit of $(1-\varepsilon)/16$. Letting $\varepsilon\to0$ gives $\theta_{2,2}\ge\tfrac18$.
+\end{example}
+
+The part of the deficit of a child $w$ of $a$ that lies above $D(a)$ is inherited in general, and its sum over the branch is at most $p(a)(g(a)-D(a))_+$ because $g(w)\le g(a)$. The remaining part is the excess $E_w$, and every efficiency-optimal $D$ at $x$ gives
+\begin{equation}\label{eq:split}
+ E_w=p(w)\bigl(\min(g(w),D(a))-D(w)\bigr)_+,\qquad
+ \theta(x)\le 2\,\mathrm{def}_1+\sum_{|w|=2}E_w .
+\end{equation}
+
+\begin{lemma}\label{lem:L}
+Fix an efficiency-optimal budget and let $\mathcal U=\{w:|w|=2,\ E_w>0\}$. Let $T_w$, for each $w\in\mathcal U$, be the meet of all tight antichains containing $w$ as an element. For $u,w\in\mathcal U$, define $u\prec w$ when $T_w$ contains the parent of $u$.
+
+This relation is acyclic. Let $h(w)$ be the number of nodes in a longest chain $w\prec v_2\prec\cdots\prec v_r$ in $\mathcal U$, so that $h(w)\ge 1$. The layers $\mathcal U_\ell=\{w\in\mathcal U:h(w)=\ell\}$ have tight joins $X_\ell=\bigvee_{w\in\mathcal U_\ell}T_w$, and $X_\ell$ contains every node of $\mathcal U_\ell$. Each layer has total excess at most $1/16$. The number of layers is at most the number of distinct parents of nodes in $\mathcal U$.
+\end{lemma}
+
+\begin{lemma}\label{lem:M}
+Suppose the layers of Lemma~\ref{lem:L} number $H\ge1$. Let $q_\ell=q(X_\ell)$, and let $B_\ell$ be the set of parents of the nodes of layer $\ell$. Put $\Delta_\ell=\sum_{a\in B_\ell}\bigl(q(a)-q(X_\ell[a])\bigr)$ and $\nu_\ell=q_{\ell-1}-q_\ell-\Delta_\ell$ for $\ell\ge2$. Then $q_\ell>\tfrac12$ and $\nu_\ell\ge0$. The excess of layers $k$ to $m'$ satisfies
+\begin{equation}\label{eq:range}
+\sum_{k\le h(w)\le m'}E_w\ \le\ L(u_{k,m'})+2\,\mathrm{Inv}_{k,m'}
+\end{equation}
+for $1\le k\le m'\le H$, where $u_{k,m'}=q_k-\sum_{k<\ell\le m'}\Delta_\ell$ and $\mathrm{Inv}_{k,m'}=\sum_{k<j\le m'}\nu_j\sum_{j\le\ell\le m'}\Delta_\ell$. The full range alone gives $\sum_wE_w\le\tfrac3{16}$, hence $\theta_{2,2}\le\tfrac5{16}$ and $R_{2,2}\le\tfrac{32}{11}$.
+\end{lemma}
+
+
+\begin{lemma}\label{lem:Mp}
+The excess in Lemma~\ref{lem:M} satisfies
+\begin{equation}\label{eq:c}
+\sum_w E_w\leq
+c:=\frac{4-2\sqrt2+2/e}{16}
+\approx0.1192.
+\end{equation}
+\end{lemma}
+
+
+\section*{Proofs}
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:P}]
+Put $t=q(U)$ and $m=\min(t,p(U))$. The deficit minus the slack is at most $m+\mu(A)-f(u)$. This is at most $(1-u)^2$ because $m+\mu(A)\le p(T)\le1$, which suffices for $u\ge3/4$. The bounds $\mu(A)\le f(u-t)$ and $m\le t$ also give
+\[
+ f(u)-\mu(A)-m\ge t\bigl(t-(2u-1)\bigr)\ge-((2u-1)_+)^2/4.
+\]
+The last quantity is at least $-1/16$ for $u<3/4$, and both estimates hold for every $u$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:Q}]
+\emph{Deficit nodes.} Let $U = \{a \in V : \mu_a < \mu_a^g\}$ be the deficit set. Every $a\in U$ lies in a tight antichain. Otherwise $D(a)$ can rise slightly, because $D(a) < g(a) \le 1$ and $p(a) > 0$, and the rise only relaxes the chain bounds on the children of $a$. The raised budget is feasible and more efficient, which contradicts optimality.
+
+\emph{Join and meet.} Tight antichains are closed under join and meet. The antichains $T$ and $T'$ form on every branch the same multiset of nodes as $T \vee T'$ and $T \wedge T'$, so $\mu(T \vee T') + \mu(T \wedge T') = \mu(T) + \mu(T')$ and $q(T \vee T') + q(T \wedge T') = q(T) + q(T')$. Also $q(T \wedge T') \le q(T), q(T') \le q(T \vee T')$. Concavity of $f$ therefore gives $f(q(T \vee T')) + f(q(T \wedge T')) \le f(q(T)) + f(q(T'))$. Feasibility of $T \vee T'$ and $T \wedge T'$ forces equality when $T$ and $T'$ are tight, so both are tight.
+
+\emph{One antichain.} The claim is trivial if $U$ is empty. Otherwise pick one tight antichain $T_a \ni a$ for each $a \in U$ and form $T^* = \bigvee_{a \in U} T_a$. This join is tight and contains $U$, because $\vee$ never absorbs a first-level node. Lemma~\ref{lem:P} applied to $T^*$ with $A = T^* \setminus U$, $\sigma = 0$ and $z_a = \mu_a^g = \min(p(a), q(a))$ gives $\mathrm{def}_1 \le L(q(T^*)) \le 1/16$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:L}]
+Every $w = ab \in \mathcal U$ has $D(w) < \min(g(w), D(a))$ and $p(w) > 0$. Raising $D(w)$ slightly preserves $D(w) \le D(a) \le 1$ and raises efficiency, so some tight antichain contains $w$. Each such antichain has on branch $a$ a set of children containing $w$. Their finite meet $T_w$ is therefore tight and contains $w$, by the closure under $\wedge$ in the proof of Lemma~\ref{lem:Q}.
+
+Write $T \sqsubseteq T'$ when every branch $b$ has $T'[b] = \{b\}$ or $T[b] \subseteq T'[b]$ as sets of children.
+
+\emph{Acyclic.} Let $u \prec w$ and $a = \mathrm{parent}(u)$. Then $T_w[a] = \{a\}$, so $(T_w \wedge T_u)[a] = T_u[a] \ni u$. Tightness of $T_w \wedge T_u$ and minimality of $T_u$ force $T_u = T_w \wedge T_u$, hence $T_u \sqsubseteq T_w$. The inclusion is strict, $T_u \sqsubsetneq T_w$, because $T_u[a]$ is a set of children while $T_w[a] = \{a\}$. Thus $\prec$ is acyclic.
+
+\emph{Number of layers.} Take a chain $w_1 \prec \dots \prec w_r$ with $a_i = \mathrm{parent}(w_i)$. Transitivity gives $T_{w_{i+1}} \sqsubseteq T_{w_j}$ for $i < j$. This and $T_{w_{i+1}}[a_i] = \{a_i\}$ give $T_{w_j}[a_i] = \{a_i\}$. But $T_{w_j}[a_j]$ is a set of children holding $w_j$, so $a_j \neq a_i$. The parents along a chain are distinct, which bounds the number of layers.
+
+\emph{Joins.} Each $X_\ell$ is tight by closure under $\vee$. A branch $a$ has $X_\ell[a] = \{a\}$ only if $T_w[a] = \{a\}$ for some $w \in \mathcal{U}_\ell$. A node $u \in \mathcal{U}_\ell$ absorbed into its parent by $X_\ell$ would therefore satisfy $u \prec w$ for some $w \in \mathcal{U}_\ell$, which forces $h(u) \ge h(w) + 1 = \ell + 1$, a contradiction. Therefore $\mathcal{U}_\ell \subseteq X_\ell$.
+
+\emph{Each layer.} Lemma~\ref{lem:P} on the tight antichain $X_\ell$, with $U$ the layer and $z_w=\min(g(w),D(a))p(w)\le\min(p(w),q(w))$ for a child $w$ of $a$, bounds the layer's excess by $L(q(X_\ell))\le1/16$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:M}]
+\emph{Nesting.} A node $w$ of layer $\ell\ge2$ has a successor $v$ with $w\prec v$ and $h(v)=\ell-1$. Then $T_w\sqsubseteq T_v\sqsubseteq X_{\ell-1}$, and $T_v$ contains the parent of $w$. So $X_\ell\sqsubseteq X_{\ell-1}$, and $X_{\ell-1}$ contains every $a\in B_\ell$. Let $Y_\ell$ be $X_\ell$ with the slice on each branch $a\in B_\ell$ replaced by $\{a\}$. Then $X_\ell\sqsubseteq Y_\ell\sqsubseteq X_{\ell-1}$ and $q(Y_\ell)=q_\ell+\Delta_\ell\le q_{\ell-1}$, which is $\nu_\ell\ge0$. The sets $B_\ell$ are disjoint because $a\in B_\ell$ is an element of $X_j$ for $j<\ell$, while $X_j$ for $j\ge\ell$ lies below $X_\ell$ and has a child set on branch $a$.
+
+\emph{Each layer.} The proof of Lemma~\ref{lem:L} bounds the excess of layer $\ell$ by $L(q_\ell)$, and this excess is positive, so $q_\ell>\tfrac12$.
+
+\emph{One antichain for the range.} Let $Z$ be $X_k$ with the slice on each branch $a\in B_\ell$, $k<\ell\le m'$, replaced by $X_\ell[a]$. It contains every node of layers $k$ to $m'$, and $q(Z)=u_{k,m'}$. Put $\varphi_\ell=\mu(Y_\ell)-\mu(X_\ell)$. Tightness of $X_k$ gives $\mu(Z)=f(q_k)-\sum_\ell\varphi_\ell$. Feasibility of $Y_\ell$ and tightness of $X_\ell$ give $\varphi_\ell\le f(q_\ell+\Delta_\ell)-f(q_\ell)$. Lemma~\ref{lem:P} on $Z$ with its slack gives
+\[
+\sum_{k\le h(w)\le m'}E_w\le L(u_{k,m'})+\sum_{k<\ell\le m'}\bigl[f(q_\ell+\Delta_\ell)-f(q_\ell)\bigr]-\bigl[f(q_k)-f(u_{k,m'})\bigr] .
+\]
+
+\emph{Matching slots.} Cut $[u_{k,m'},q_k]$ into slots of lengths $\Delta_\ell$, with the slot of $\ell=k+1$ on top. The slot of $\ell$ sits above the interval $[q_\ell,q_\ell+\Delta_\ell]$ by exactly $\sum_{k<j\le\ell}\nu_j$. The derivative $f'(s)=2(1-s)$ is linear, so the increment of $f$ over the interval exceeds the increment over the slot by $2\Delta_\ell\sum_{k<j\le\ell}\nu_j$. Summing over $\ell$ gives $2\,\mathrm{Inv}_{k,m'}$ and \eqref{eq:range}.
+
+\emph{Full range.} Put $u=u_{1,H}$, $S=\sum_{\ell\ge2}\Delta_\ell$ and $G=\sum_{\ell\ge2}\nu_\ell$. The bounds $S\le1-u$, $G\le u-\tfrac12$ and $\mathrm{Inv}_{1,H}\le SG$ give $\sum_wE_w\le L(u)+2(1-u)(u-\tfrac12)$. This equals $u(1-u)$ for $u\ge\tfrac34$ and $r-r^2$ with $r=u-\tfrac12$ for $u\le\tfrac34$, at most $\tfrac3{16}$ either way. Then \eqref{eq:split}, Lemma~\ref{lem:Q} and Proposition~13 give $\theta_{2,2}\le\tfrac5{16}$ and $R_{2,2}\le\tfrac{32}{11}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:Mp}]
+No excess leaves nothing to bound, and one layer contributes at most $1/16$. Let $H\ge2$ and $\mathrm{Inv}=\mathrm{Inv}_{1,H}$. Cut just before layer $k$, where $2\le k\le H$, and set $\alpha_k=\sum_{2\le j\le k}\nu_j$ and $\beta_k=\sum_{k\le\ell\le H}\Delta_\ell$. The pairs missing from the two ranges have $j\le k\le\ell$. Hence
+\[
+ \mathrm{Inv}=\mathrm{Inv}_{1,k-1}+\mathrm{Inv}_{k,H}
+                     +\alpha_k\beta_k.
+\]
+The two arguments $u_{1,k-1}$ and $u_{k,H}$ of $L$ in \eqref{eq:range} differ by $d=\alpha_k+\beta_k$, by summing $q_{j-1}-q_j=\nu_j+\Delta_j$. Both lie in $[1/2,1]$, where $L(s)=(1/4-|s-3/4|)^2$. The sum $L(u_{1,k-1})+L(u_{k,H})$ at fixed separation $d$ is convex between positions where a point reaches $3/4$. Its maximum occurs with a point at the peak or a boundary, giving at most $1/16+((1/4-d)_+)^2$. The uncut range has $L(u_{1,H})\le1/16$ and $2\alpha_k\beta_k\le d^2/2$. Taking the smaller bound gives
+\[
+ \sum_w E_w\le 2(\mathrm{Inv}-\alpha_k\beta_k)+\frac1{16}
+       +\min\{d^2/2,((1/4-d)_+)^2\}.
+\]
+The minimum peaks at $d=(2-\sqrt2)/4$, with value $(3-2\sqrt2)/16$.
+
+Choose a cut maximizing $R^*=\alpha_k\beta_k$. The case $R^*=0$ has $\mathrm{Inv}=0$, and the uncut bound suffices. The strips of widths $\nu_k$ and heights $\beta_k$ otherwise have total area $\mathrm{Inv}$, and each upper right corner lies on or below the hyperbola $xy=R^*$.
+Put $G=\sum_{j=2}^H\nu_j$ and $S=\sum_{j=2}^H\Delta_j$. Integrating $\min(S,R^*/x)$ inside $[0,G]\times[0,S]$ gives $\mathrm{Inv}-R^*\le R^*\log(GS/R^*)$. The sum $G+S=q_1-q_H$ is at most $1/2$, so $GS\le1/16$, and $r\log(1/(16r))$ peaks at $1/(16e)$. The bound is therefore $2/(16e)+1/16+(3-2\sqrt2)/16=c$.
+\end{proof}
+
+\end{document}
